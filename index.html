@@ -1,143 +1,25 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perspektif Mobilya | Ahşap Dönüşüm Atölyesi</title>
     <style>
-        body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            margin: 0;
-            background-color: #fcfaf7;
-            color: #4e342e;
-        }
-
-        header {
-            background-color: #3e2723;
-            padding: 15px 5%;
-            display: flex;
-            justify-content: flex-end;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .logo {
-            text-decoration: none;
-            color: #d7ccc8;
-            font-weight: bold;
-            font-size: 1.4rem;
-            letter-spacing: 2px;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 120px 20px;
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=1350&q=80');
-            background-size: cover;
-            color: white;
-        }
-
-            .hero h1 {
-                font-size: 3.5rem;
-                margin-bottom: 10px;
-            }
-
-        .hizmetler {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            padding: 60px 5%;
-            flex-wrap: wrap;
-        }
-
-        .kart {
-            background: white;
-            padding: 30px;
-            width: 280px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            border-top: 5px solid #8d6e63;
-        }
-
-        .cta-btn {
-            background-color: #a1887f;
-            color: white;
-            border: none;
-            padding: 18px 40px;
-            font-size: 1.1rem;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-            .cta-btn:hover {
-                background-color: #5d4037;
-            }
-
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 9999;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.8);
-        }
-
-        .modal-content {
-            background-color: #fff;
-            margin: 5% auto;
-            padding: 40px;
-            width: 90%;
-            max-width: 450px;
-            border-radius: 20px;
-            position: relative;
-        }
-
-        .close {
-            position: absolute;
-            right: 25px;
-            top: 15px;
-            font-size: 30px;
-            cursor: pointer;
-            color: #888;
-        }
-
-        input {
-            width: 100%;
-            padding: 15px;
-            margin: 12px 0;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            box-sizing: border-box;
-            font-size: 1rem;
-        }
-
-        .confirm-btn {
-            background-color: #3e2723;
-            color: white;
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1.1rem;
-            font-weight: bold;
-            margin-top: 10px;
-        }
-
-        .iletisim-footer {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-            font-size: 0.95rem;
-            color: #795548;
-            line-height: 1.6;
-        }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; margin: 0; background-color: #fcfaf7; color: #4e342e; }
+        header { background-color: #3e2723; padding: 15px 5%; display: flex; justify-content: flex-end; position: sticky; top: 0; z-index: 1000; }
+        .logo { text-decoration: none; color: #d7ccc8; font-weight: bold; font-size: 1.4rem; letter-spacing: 2px; }
+        .hero { text-align: center; padding: 120px 20px; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=1350&q=80'); background-size: cover; color: white; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .hizmetler { display: flex; justify-content: center; gap: 20px; padding: 60px 5%; flex-wrap: wrap; }
+        .kart { background: white; padding: 30px; width: 280px; border-radius: 12px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 5px solid #8d6e63; }
+        .cta-btn { background-color: #a1887f; color: white; border: none; padding: 18px 40px; font-size: 1.1rem; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .cta-btn:hover { background-color: #5d4037; }
+        .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); }
+        .modal-content { background-color: #fff; margin: 5% auto; padding: 40px; width: 90%; max-width: 450px; border-radius: 20px; position: relative; }
+        .close { position: absolute; right: 25px; top: 15px; font-size: 30px; cursor: pointer; color: #888; }
+        input { width: 100%; padding: 15px; margin: 12px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 1rem; }
+        .confirm-btn { background-color: #3e2723; color: white; width: 100%; padding: 15px; border: none; border-radius: 8px; cursor: pointer; font-size: 1.1rem; font-weight: bold; margin-top: 10px; }
+        .iletisim-footer { margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; font-size: 0.95rem; color: #795548; line-height: 1.6; }
     </style>
 </head>
 <body>
@@ -165,13 +47,13 @@
             <div id="formElemanlari">
                 <input type="text" id="ad" placeholder="Adınız">
                 <input type="text" id="soyad" placeholder="Soyadınız">
-                <input type="tel" id="tel" placeholder="Telefon Numaranız (05XX)">
+                <input type="tel" id="tel" placeholder="Telefon Numaranız">
                 <button class="confirm-btn" id="submitBtn" onclick="gonder()">KEŞİF RANDEVUSU AL</button>
             </div>
 
             <div class="iletisim-footer">
                 <strong>Hızlı İletişim Hattı:</strong><br>
-                📞 +63 930 093 80 62<br>
+                📞 +63 930 093 8062<br>
                 📩 info@perspektifmobilya.com<br>
                 📍 Ferahevler Mahallesi Kültür Sokak İstanbul/Sarıyer
             </div>
@@ -183,7 +65,7 @@
         function kapat() { document.getElementById("formModal").style.display = "none"; }
 
         async function gonder() {
-            const formID = "xykblzre"; // Senin Formspree ID'n buraya eklendi
+            const formID = "xykblzre"; // Senin Formspree ID'n
             const ad = document.getElementById("ad").value;
             const soyad = document.getElementById("soyad").value;
             const tel = document.getElementById("tel").value;
@@ -199,11 +81,10 @@
                     const response = await fetch(`https://formspree.io/f/${formID}`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            Musteri_Adi: ad,
-                            Musteri_Soyadi: soyad,
+                        body: JSON.stringify({ 
+                            Musteri: ad + " " + soyad, 
                             Telefon: tel,
-                            Mesaj: "Yeni bir ücretsiz keşif isteği var!"
+                            Mesaj: "Yeni bir keşif isteği geldi!"
                         })
                     });
 
@@ -212,17 +93,16 @@
                         durum.innerHTML = "<b style='color:green; font-size:1.1rem;'>✅ Bilgileriniz başarıyla tarafımıza iletildi! En kısa sürede sizinle iletişime geçeceğiz.</b>";
                         setTimeout(kapat, 5000);
                     } else {
-                        alert("Bir hata oluştu, lütfen tekrar deneyin.");
+                        alert("Gönderim sırasında bir hata oluştu.");
                         btn.disabled = false;
                         btn.innerText = "KEŞİF RANDEVUSU AL";
                     }
                 } catch (error) {
-                    alert("Şu an bağlantı kurulamıyor.");
+                    alert("Bağlantı hatası oluştu.");
                     btn.disabled = false;
-                    btn.innerText = "KEŞİF RANDEVUSU AL";
                 }
             } else {
-                alert("Lütfen tüm alanları eksiksiz doldurun.");
+                alert("Lütfen tüm alanları doldurun.");
             }
         }
 
