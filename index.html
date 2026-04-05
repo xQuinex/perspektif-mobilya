@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perspektif Mobilya | Ahşap Dönüşüm Atölyesi</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fcfaf7;
+            color: #4e342e;
+        }
+
+        /* Üst Menü */
+        header {
+            background-color: #3e2723;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: flex-end;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            text-decoration: none;
+            color: #d7ccc8;
+            font-weight: bold;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+        }
+
+        /* Ana Görsel Alanı */
+        .hero {
+            text-align: center;
+            padding: 120px 20px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+            .hero h1 {
+                font-size: 3.5rem;
+                margin-bottom: 10px;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+                margin-bottom: 30px;
+                opacity: 0.9;
+            }
+
+        /* Hizmetler / Dönüşüm Alanı */
+        .hizmetler {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 60px 5%;
+            flex-wrap: wrap;
+        }
+
+        .kart {
+            background: white;
+            padding: 30px;
+            width: 280px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid #8d6e63;
+        }
+
+            .kart h3 {
+                color: #5d4037;
+                margin-bottom: 15px;
+            }
+
+        /* Butonlar */
+        .cta-btn {
+            background-color: #a1887f;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.4s;
+            font-weight: bold;
+        }
+
+            .cta-btn:hover {
+                background-color: #5d4037;
+                transform: translateY(-3px);
+            }
+
+        /* MODAL (FORM PENCERESİ) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 40px;
+            width: 90%;
+            max-width: 450px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 25px;
+            top: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #888;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .confirm-btn {
+            background-color: #3e2723;
+            color: white;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* Form Altı İletişim */
+        .iletisim-footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 0.95rem;
+            color: #795548;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">PERSPEKTİF MOBİLYA</a>
+    </header>
+
+    <section class="hero">
+        <h1>Perspektif Mobilya</h1>
+        <p>Hayalinizdeki mobilyayı gerçeğe dönüştürüyoruz, evinize ruh katıyoruz.</p>
+        <button class="cta-btn" onclick="ac()">ÜCRETSİZ KEŞİF İSTE</button>
+    </section>
+
+    <section class="hizmetler">
+        <div class="kart">
+            <h3>Özel Tasarım</h3>
+            <p>Sadece size özel, mekânın ruhuna uygun mobilyalar üretiyoruz.</p>
+        </div>
+        <div class="kart">
+            <h3>Modern Restorasyon</h3>
+            <p>Eski mobilyalarınızı dönüştürüyor, onlara yeni bir hayat veriyoruz.</p>
+        </div>
+        <div class="kart">
+            <h3>Kaliteli İşçilik</h3>
+            <p>En seçkin ahşapları profesyonel marangozluk sanatıyla buluşturuyoruz.</p>
+        </div>
+    </section>
+
+    <div id="formModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="kapat()">&times;</span>
+            <h2 style="margin-top:0;">Keşif Formu</h2>
+            <p style="color:#666;">Lütfen bilgilerinizi eksiksiz doldurun.</p>
+
+            <input type="text" id="ad" placeholder="Adınız">
+            <input type="text" id="soyad" placeholder="Soyadınız">
+            <input type="tel" id="tel" placeholder="Telefon Numaranız (05XX)">
+
+            <button class="confirm-btn" onclick="gonder()">KEŞİF RANDEVUSU AL</button>
+
+            <div class="iletisim-footer">
+                <strong>Hızlı İletişim Hattı:</strong><br>
+                📞 0538 892 37 29<br>
+                📩 info@perspektifmobilya.com<br>
+                📍Ferahevler Mahallesi Kültür Sokak İstanbul/Sarıyer
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function ac() { document.getElementById("formModal").style.display = "block"; }
+        function kapat() { document.getElementById("formModal").style.display = "none"; }
+
+        function gonder() {
+            let ad = document.getElementById("ad").value;
+            if (ad) {
+                alert("Sayın " + ad + ", talebiniz Perspektif Mobilya'ya ulaştı. Ekibimiz sizi en kısa sürede arayacaktır.");
+                kapat();
+            } else {
+                alert("Lütfen adınızı yazın.");
+            }
+        }
+
+        window.onclick = function (e) {
+            if (e.target == document.getElementById("formModal")) kapat();
+        }
+    </script>
+
+</body>
+</html>
