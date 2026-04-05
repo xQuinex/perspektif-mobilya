@@ -210,20 +210,34 @@
     </div>
 
     <script>
-        function ac() { document.getElementById("formModal").style.display = "block"; }
-        function kapat() { document.getElementById("formModal").style.display = "none"; }
+        <script>
+            function ac() {
+                document.getElementById("formModal").style.display = "block";
+        }
+            function kapat() {
+                document.getElementById("formModal").style.display = "none";
+        }
 
-        function gonder() {
-            let ad = document.getElementById("ad").value;
-            if (ad) {
-                alert("Sayın " + ad + ", talebiniz Perspektif Mobilya'ya ulaştı. Ekibimiz sizi en kısa sürede arayacaktır.");
-                kapat();
+            function gonder() {
+                let ad = document.getElementById("ad").value;
+            let soyad = document.getElementById("soyad").value;
+            let tel = document.getElementById("tel").value;
+
+            if(ad && soyad && tel) {
+                // Buraya kendi numaranı yaz (Başına 90 eklemeyi unutma)
+                let seninNumaran = "905516421153";
+
+            let mesaj = `Merhaba Perspektif Mobilya! 🪵 \n\nÜcretsiz keşif randevusu almak istiyorum. \n\n👤 Ad Soyad: ${ad} ${soyad} \n📞 Telefon: ${tel}`;
+            let wpLink = `https://wa.me/${seninNumaran}?text=${encodeURIComponent(mesaj)}`;
+
+            window.open(wpLink, '_blank');
+            kapat();
             } else {
-                alert("Lütfen adınızı yazın.");
+                alert("Lütfen tüm alanları eksiksiz doldurun.");
             }
         }
 
-        window.onclick = function (e) {
+            window.onclick = function(e) {
             if (e.target == document.getElementById("formModal")) kapat();
         }
     </script>
