@@ -55,7 +55,7 @@
                 opacity: 0.9;
             }
 
-        /* Hizmetler / Dönüşüm Alanı */
+        /* Hizmetler Area */
         .hizmetler {
             display: flex;
             justify-content: center;
@@ -97,7 +97,7 @@
                 transform: translateY(-3px);
             }
 
-        /* MODAL (FORM PENCERESİ) */
+        /* MODAL */
         .modal {
             display: none;
             position: fixed;
@@ -150,7 +150,6 @@
             margin-top: 15px;
         }
 
-        /* Form Altı İletişim */
         .iletisim-footer {
             margin-top: 30px;
             padding-top: 20px;
@@ -210,35 +209,37 @@
     </div>
 
     <script>
-        <script>
-            function ac() {
-                document.getElementById("formModal").style.display = "block";
-        }
-            function kapat() {
-                document.getElementById("formModal").style.display = "none";
+        function ac() {
+            document.getElementById("formModal").style.display = "block";
         }
 
-            function gonder() {
-                let ad = document.getElementById("ad").value;
+        function kapat() {
+            document.getElementById("formModal").style.display = "none";
+        }
+
+        function gonder() {
+            let ad = document.getElementById("ad").value;
             let soyad = document.getElementById("soyad").value;
             let tel = document.getElementById("tel").value;
 
-            if(ad && soyad && tel) {
-                // Buraya kendi numaranı yaz (Başına 90 eklemeyi unutma)
+            if (ad && soyad && tel) {
+                // Numaranı buraya tanımladım
                 let seninNumaran = "905516421153";
 
-            let mesaj = `Merhaba Perspektif Mobilya! 🪵 \n\nÜcretsiz keşif randevusu almak istiyorum. \n\n👤 Ad Soyad: ${ad} ${soyad} \n📞 Telefon: ${tel}`;
-            let wpLink = `https://wa.me/${seninNumaran}?text=${encodeURIComponent(mesaj)}`;
+                let mesaj = `Merhaba Perspektif Mobilya! 🪵 \n\nÜcretsiz keşif randevusu almak istiyorum. \n\n👤 Ad Soyad: ${ad} ${soyad} \n📞 Telefon: ${tel}`;
+                let wpLink = `https://wa.me/${seninNumaran}?text=${encodeURIComponent(mesaj)}`;
 
-            window.open(wpLink, '_blank');
-            kapat();
+                window.open(wpLink, '_blank');
+                kapat();
             } else {
                 alert("Lütfen tüm alanları eksiksiz doldurun.");
             }
         }
 
-            window.onclick = function(e) {
-            if (e.target == document.getElementById("formModal")) kapat();
+        window.onclick = function (e) {
+            if (e.target == document.getElementById("formModal")) {
+                kapat();
+            }
         }
     </script>
 
