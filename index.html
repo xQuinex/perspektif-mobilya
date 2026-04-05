@@ -195,13 +195,13 @@
 
             <input type="text" id="ad" placeholder="Adınız">
             <input type="text" id="soyad" placeholder="Soyadınız">
-            <input type="tel" id="tel" placeholder="Telefon Numaranız (05XX)">
+            <input type="tel" id="tel" placeholder="Telefon Numaranız">
 
             <button class="confirm-btn" onclick="gonder()">KEŞİF RANDEVUSU AL</button>
 
             <div class="iletisim-footer">
                 <strong>Hızlı İletişim Hattı:</strong><br>
-                📞 0538 892 37 29<br>
+                📞 +63 930 093 8062<br>
                 📩 info@perspektifmobilya.com<br>
                 📍Ferahevler Mahallesi Kültür Sokak İstanbul/Sarıyer
             </div>
@@ -223,7 +223,7 @@
             let tel = document.getElementById("tel").value;
 
             if (ad && soyad && tel) {
-                // Numaranı buraya tanımladım
+                // Yeni numaran buraya tanımlandı
                 let seninNumaran = "639300938062";
 
                 let mesaj = `Merhaba Perspektif Mobilya! 🪵 \n\nÜcretsiz keşif randevusu almak istiyorum. \n\n👤 Ad Soyad: ${ad} ${soyad} \n📞 Telefon: ${tel}`;
