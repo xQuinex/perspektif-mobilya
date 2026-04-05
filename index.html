@@ -6,14 +6,12 @@
     <title>Perspektif Mobilya | Ahşap Dönüşüm Atölyesi</title>
     <style>
         body {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
             margin: 0;
-            padding: 0;
             background-color: #fcfaf7;
             color: #4e342e;
         }
 
-        /* Üst Menü */
         header {
             background-color: #3e2723;
             padding: 15px 5%;
@@ -22,7 +20,6 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
         .logo {
@@ -33,29 +30,19 @@
             letter-spacing: 2px;
         }
 
-        /* Ana Görsel Alanı */
         .hero {
             text-align: center;
             padding: 120px 20px;
             background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=1350&q=80');
             background-size: cover;
-            background-position: center;
             color: white;
         }
 
             .hero h1 {
                 font-size: 3.5rem;
                 margin-bottom: 10px;
-                text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
             }
 
-            .hero p {
-                font-size: 1.2rem;
-                margin-bottom: 30px;
-                opacity: 0.9;
-            }
-
-        /* Hizmetler Area */
         .hizmetler {
             display: flex;
             justify-content: center;
@@ -74,12 +61,6 @@
             border-top: 5px solid #8d6e63;
         }
 
-            .kart h3 {
-                color: #5d4037;
-                margin-bottom: 15px;
-            }
-
-        /* Butonlar */
         .cta-btn {
             background-color: #a1887f;
             color: white;
@@ -88,16 +69,14 @@
             font-size: 1.1rem;
             border-radius: 50px;
             cursor: pointer;
-            transition: 0.4s;
             font-weight: bold;
+            transition: 0.3s;
         }
 
             .cta-btn:hover {
                 background-color: #5d4037;
-                transform: translateY(-3px);
             }
 
-        /* MODAL */
         .modal {
             display: none;
             position: fixed;
@@ -145,9 +124,10 @@
             padding: 15px;
             border: none;
             border-radius: 8px;
-            font-size: 1.1rem;
             cursor: pointer;
-            margin-top: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 10px;
         }
 
         .iletisim-footer {
@@ -162,9 +142,7 @@
 </head>
 <body>
 
-    <header>
-        <a href="index.html" class="logo">PERSPEKTİF MOBİLYA</a>
-    </header>
+    <header><a href="#" class="logo">PERSPEKTİF MOBİLYA</a></header>
 
     <section class="hero">
         <h1>Perspektif Mobilya</h1>
@@ -173,73 +151,83 @@
     </section>
 
     <section class="hizmetler">
-        <div class="kart">
-            <h3>Özel Tasarım</h3>
-            <p>Sadece size özel, mekânın ruhuna uygun mobilyalar üretiyoruz.</p>
-        </div>
-        <div class="kart">
-            <h3>Modern Restorasyon</h3>
-            <p>Eski mobilyalarınızı dönüştürüyor, onlara yeni bir hayat veriyoruz.</p>
-        </div>
-        <div class="kart">
-            <h3>Kaliteli İşçilik</h3>
-            <p>En seçkin ahşapları profesyonel marangozluk sanatıyla buluşturuyoruz.</p>
-        </div>
+        <div class="kart"><h3>Özel Tasarım</h3><p>Sadece size özel, mekânın ruhuna uygun mobilyalar üretiyoruz.</p></div>
+        <div class="kart"><h3>Modern Restorasyon</h3><p>Eski mobilyalarınızı dönüştürüyor, onlara yeni bir hayat veriyoruz.</p></div>
+        <div class="kart"><h3>Kaliteli İşçilik</h3><p>En seçkin ahşapları profesyonel marangozluk sanatıyla buluşturuyoruz.</p></div>
     </section>
 
     <div id="formModal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="kapat()">&times;</span>
-            <h2 style="margin-top:0;">Keşif Formu</h2>
-            <p style="color:#666;">Lütfen bilgilerinizi eksiksiz doldurun.</p>
+            <h2 id="modalBaslik" style="margin-top:0;">Keşif Formu</h2>
+            <p id="formDurum" style="color:#666;">Lütfen bilgilerinizi eksiksiz doldurun.</p>
 
-            <input type="text" id="ad" placeholder="Adınız">
-            <input type="text" id="soyad" placeholder="Soyadınız">
-            <input type="tel" id="tel" placeholder="Telefon Numaranız">
-
-            <button class="confirm-btn" onclick="gonder()">KEŞİF RANDEVUSU AL</button>
+            <div id="formElemanlari">
+                <input type="text" id="ad" placeholder="Adınız">
+                <input type="text" id="soyad" placeholder="Soyadınız">
+                <input type="tel" id="tel" placeholder="Telefon Numaranız (05XX)">
+                <button class="confirm-btn" id="submitBtn" onclick="gonder()">KEŞİF RANDEVUSU AL</button>
+            </div>
 
             <div class="iletisim-footer">
                 <strong>Hızlı İletişim Hattı:</strong><br>
-                📞 +63 930 093 8062<br>
+                📞 +63 930 093 80 62<br>
                 📩 info@perspektifmobilya.com<br>
-                📍Ferahevler Mahallesi Kültür Sokak İstanbul/Sarıyer
+                📍 Ferahevler Mahallesi Kültür Sokak İstanbul/Sarıyer
             </div>
         </div>
     </div>
 
     <script>
-        function ac() {
-            document.getElementById("formModal").style.display = "block";
-        }
+        function ac() { document.getElementById("formModal").style.display = "block"; }
+        function kapat() { document.getElementById("formModal").style.display = "none"; }
 
-        function kapat() {
-            document.getElementById("formModal").style.display = "none";
-        }
-
-        function gonder() {
-            let ad = document.getElementById("ad").value;
-            let soyad = document.getElementById("soyad").value;
-            let tel = document.getElementById("tel").value;
+        async function gonder() {
+            const formID = "xykblzre"; // Senin Formspree ID'n buraya eklendi
+            const ad = document.getElementById("ad").value;
+            const soyad = document.getElementById("soyad").value;
+            const tel = document.getElementById("tel").value;
+            const btn = document.getElementById("submitBtn");
+            const durum = document.getElementById("formDurum");
+            const elemanlar = document.getElementById("formElemanlari");
 
             if (ad && soyad && tel) {
-                // Yeni numaran buraya tanımlandı
-                let seninNumaran = "639300938062";
+                btn.disabled = true;
+                btn.innerText = "Gönderiliyor...";
 
-                let mesaj = `Merhaba Perspektif Mobilya! 🪵 \n\nÜcretsiz keşif randevusu almak istiyorum. \n\n👤 Ad Soyad: ${ad} ${soyad} \n📞 Telefon: ${tel}`;
-                let wpLink = `https://wa.me/${seninNumaran}?text=${encodeURIComponent(mesaj)}`;
+                try {
+                    const response = await fetch(`https://formspree.io/f/${formID}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            Musteri_Adi: ad,
+                            Musteri_Soyadi: soyad,
+                            Telefon: tel,
+                            Mesaj: "Yeni bir ücretsiz keşif isteği var!"
+                        })
+                    });
 
-                window.open(wpLink, '_blank');
-                kapat();
+                    if (response.ok) {
+                        elemanlar.style.display = "none";
+                        durum.innerHTML = "<b style='color:green; font-size:1.1rem;'>✅ Bilgileriniz başarıyla tarafımıza iletildi! En kısa sürede sizinle iletişime geçeceğiz.</b>";
+                        setTimeout(kapat, 5000);
+                    } else {
+                        alert("Bir hata oluştu, lütfen tekrar deneyin.");
+                        btn.disabled = false;
+                        btn.innerText = "KEŞİF RANDEVUSU AL";
+                    }
+                } catch (error) {
+                    alert("Şu an bağlantı kurulamıyor.");
+                    btn.disabled = false;
+                    btn.innerText = "KEŞİF RANDEVUSU AL";
+                }
             } else {
                 alert("Lütfen tüm alanları eksiksiz doldurun.");
             }
         }
 
         window.onclick = function (e) {
-            if (e.target == document.getElementById("formModal")) {
-                kapat();
-            }
+            if (e.target == document.getElementById("formModal")) { kapat(); }
         }
     </script>
 
