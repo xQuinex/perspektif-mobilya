@@ -17,20 +17,16 @@
 
         body { font-family: 'Poppins', sans-serif; margin: 0; background-color: var(--arka-plan); color: #333; line-height: 1.6; }
         
-        /* Üst Bilgi Çubuğu */
         .top-bar { background: var(--ana-renk); color: rgba(255,255,255,0.8); padding: 8px 5%; font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; }
         .top-bar i { color: var(--vurgu-renk); margin-right: 5px; }
 
-        /* Navigasyon */
         header { background: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 15px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 1000; }
         .logo { font-family: 'Playfair Display', serif; text-decoration: none; color: var(--ana-renk); font-size: 1.6rem; font-weight: bold; }
         
-        /* WP Butonu */
         .wp-btn { background: var(--wp-yesil); color: white; text-decoration: none; padding: 10px 20px; border-radius: 50px; font-weight: 600; display: flex; align-items: center; transition: 0.3s; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
         .wp-btn i { font-size: 1.3rem; margin-right: 8px; }
-        .wp-btn:hover { transform: scale(1.05); box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4); }
+        .wp-btn:hover { transform: scale(1.05); }
 
-        /* Hero & Diğerleri */
         .hero { text-align: center; padding: 140px 20px; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1581539250439-c96689b516dd?auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center; color: white; }
         .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.8rem; margin-bottom: 20px; }
         .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 35px; opacity: 0.9; }
@@ -44,15 +40,15 @@
         .cta-btn { background-color: var(--vurgu-renk); color: var(--ana-renk); border: none; padding: 22px 50px; font-size: 1.1rem; cursor: pointer; font-weight: bold; transition: 0.3s; text-transform: uppercase; border-radius: 4px; }
         .cta-btn:hover { background-color: #fff; color: var(--ana-renk); }
 
-        /* Form Modal */
         .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); }
         .modal-content { background-color: #fff; margin: 5% auto; padding: 40px; width: 90%; max-width: 450px; position: relative; border-radius: 4px; }
         .close { position: absolute; right: 20px; top: 10px; font-size: 30px; cursor: pointer; color: #999; }
         input { width: 100%; padding: 15px; margin: 15px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
         .confirm-btn { background-color: var(--ana-renk); color: white; width: 100%; padding: 18px; border: none; cursor: pointer; font-size: 1rem; font-weight: bold; }
 
-        footer { background: var(--ana-renk); color: #d7ccc8; padding: 60px 10%; text-align: center; }
-        .f-info { margin-bottom: 30px; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        /* Yeni Sade Footer */
+        footer { background: var(--ana-renk); color: #d7ccc8; padding: 40px 10%; text-align: center; }
+        .copyright { font-size: 0.9rem; opacity: 0.7; }
     </style>
 </head>
 <body>
@@ -95,11 +91,7 @@
     </section>
 
     <footer>
-        <div class="f-info">
-            <p><i class="fa-solid fa-phone"></i> +63 930 093 8062</p>
-            <p><i class="fa-solid fa-envelope"></i> info@perspektifmobilya.com</p>
-        </div>
-        <p>© 2026 Perspektif Mobilya | Tüm Hakları Saklıdır.</p>
+        <p class="copyright">© 2026 Perspektif Mobilya | Tüm Hakları Saklıdır.</p>
     </footer>
 
     <div id="formModal" class="modal">
@@ -121,7 +113,7 @@
         function kapat() { document.getElementById("formModal").style.display = "none"; }
 
         async function gonder() {
-            const formID = "xykblzre"; //
+            const formID = "xykblzre";
             const ad = document.getElementById("ad").value;
             const soyad = document.getElementById("soyad").value;
             const tel = document.getElementById("tel").value;
